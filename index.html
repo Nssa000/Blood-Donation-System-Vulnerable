@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero rounded-4 p-5 text-white mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1 class="display-5 fw-bold">Community Blood Donation Management Portal</h1>
+      <p class="lead">Register donors once, screen donor health, track donation status, and queue collected blood records for the blood bank.</p>
+      <a href="{{ url_for('donor_register') }}" class="btn btn-light btn-lg me-2">Register as Donor</a>
+      <a href="{{ url_for('staff_login') }}" class="btn btn-outline-light btn-lg">Medical Staff Login</a>
+    </div>
+    <div class="col-lg-5 text-center mt-4 mt-lg-0">
+      <div class="blood-drop">❤</div>
+    </div>
+  </div>
+</section>
+<div class="row g-4">
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>Donor Registration</h5><p>Donors submit personal information once and can return for multiple donation activities.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>Health Screening</h5><p>Medical staff record blood type, weight, height, disease status, screening result, and remarks.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100 shadow-sm"><div class="card-body"><h5>Blood Bank Queue</h5><p>Collected blood records are assigned an ID and placed into the queue for blood bank processing.</p></div></div></div>
+</div>
+{% endblock %}

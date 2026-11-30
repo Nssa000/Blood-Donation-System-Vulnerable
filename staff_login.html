@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white"><h3 class="mb-0">Medical Staff Login</h3></div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3"><label class="form-label">Username</label><input name="username" class="form-control" required></div>
+          <div class="mb-3"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+          <button class="btn btn-danger w-100">Login</button>
+        </form>
+        <div class="small text-muted mt-3">Seed account: nurse01 / Password123</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

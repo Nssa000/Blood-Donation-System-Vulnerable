@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>{{ donor.full_name }}</h2>
+  <a class="btn btn-outline-secondary" href="{{ url_for('staff_donors') }}">Back to Donors</a>
+</div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100"><div class="card-body">
+      <h5>Donor Profile</h5>
+      <p><b>ID:</b> {{ donor.id }}</p>
+      <p><b>IC / Passport:</b> {{ donor.ic_number }}</p>
+      <p><b>Email:</b> {{ donor.email }}</p>
+      <p><b>Phone:</b> {{ donor.phone }}</p>
+      <p><b>Gender:</b> {{ donor.gender }}</p>
+      <p><b>Date of Birth:</b> {{ donor.date_of_birth }}</p>
+      <p><b>Address:</b> {{ donor.address }}</p>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 mb-4"><div class="card-body">
+      <h5>Update Health Screening</h5>
+      <form method="post" action="{{ url_for('update_screening', donor_id=donor.id) }}">
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label">Blood Type</label><select name="blood_type" class="form-select"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="col-md-4"><label class="form-label">Weight (kg)</label><input name="weight" class="form-control" type="number" step="0.1"></div>
+          <div class="col-md-4"><label class="form-label">Height (cm)</label><input name="height" class="form-control" type="number" step="0.1"></div>
+          <div class="col-md-6"><label class="form-label">Disease / Condition</label><input name="disease" class="form-control" placeholder="e.g. None, flu, fever"></div>
+          <div class="col-md-6"><label class="form-label">Result</label><select name="result" class="form-select"><option>Passed</option><option>Failed</option><option>Pending</option></select></div>
+          <div class="col-12"><label class="form-label">Remarks</label><textarea name="remarks" class="form-control" rows="2"></textarea></div>
+        </div>
+        <button class="btn btn-danger mt-3">Save Screening</button>
+      </form>
+    </div></div>
+
+    <div class="card shadow-sm border-0 mb-4"><div class="card-body">
+      <h5>Update Donation Status</h5>
+      <form method="post" action="{{ url_for('update_donation', donor_id=donor.id) }}">
+        <div class="row g-3">
+          <div class="col-md-5"><label class="form-label">Donation Status</label><select name="donation_status" class="form-select"><option>Pending Screening</option><option>Eligible</option><option>Blood Taken</option><option>Rejected</option><option>Completed</option></select></div>
+          <div class="col-md-7"><label class="form-label">Notes</label><input name="notes" class="form-control"></div>
+        </div>
+        <button class="btn btn-danger mt-3">Update Status</button>
+      </form>
+    </div></div>
+
+    <div class="card shadow-sm border-0"><div class="card-body">
+      <h5>Register Blood Record into Blood Bank Queue</h5>
+      <form method="post" action="{{ url_for('create_blood_record', donor_id=donor.id) }}">
+        <div class="row g-3">
+          <div class="col-md-3"><label class="form-label">Blood Record ID</label><input name="blood_record_id" class="form-control" placeholder="BR-001" required></div>
+          <div class="col-md-3"><label class="form-label">Date</label><input type="date" name="collected_date" class="form-control"></div>
+          <div class="col-md-3"><label class="form-label">Blood Type</label><select name="blood_type" class="form-select"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="col-md-3"><label class="form-label">Queue Status</label><select name="queue_status" class="form-select"><option>Queued</option><option>Testing</option><option>Stored</option><option>Discarded</option></select></div>
+        </div>
+        <button class="btn btn-danger mt-3">Add to Queue</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-4"><div class="card shadow-sm border-0"><div class="card-body"><h5>Health Records</h5>
+    {% for s in screenings %}<div class="record-box"><b>{{ s.screening_date }}</b><br>Blood: {{ s.blood_type }} | Result: {{ s.result }}<br>Disease: {{ s.disease|unsafe }}<br>Remarks: {{ s.remarks|unsafe }}</div>{% else %}<p class="text-muted">No previous screening.</p>{% endfor %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card shadow-sm border-0"><div class="card-body"><h5>Donation Records</h5>
+    {% for d in donations %}<div class="record-box"><b>{{ d.donation_date }}</b><br>Status: {{ d.status }}<br>Notes: {{ d.notes }}</div>{% else %}<p class="text-muted">No donation record.</p>{% endfor %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card shadow-sm border-0"><div class="card-body"><h5>Blood Bank Queue</h5>
+    {% for b in blood_records %}<div class="record-box"><b>{{ b.blood_record_id }}</b><br>Date: {{ b.collected_date }}<br>Type: {{ b.blood_type }}<br>Status: {{ b.queue_status }}</div>{% else %}<p class="text-muted">No blood bank queue record.</p>{% endfor %}
+  </div></div></div>
+</div>
+{% endblock %}

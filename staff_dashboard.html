@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Medical Staff Dashboard</h2>
+<div class="row g-4">
+  <div class="col-md-4"><div class="stat-card"><span>Total Donors</span><strong>{{ donors_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><span>Donation Records</span><strong>{{ donations_count }}</strong></div></div>
+  <div class="col-md-4"><div class="stat-card"><span>Blood Bank Queue</span><strong>{{ queue_count }}</strong></div></div>
+</div>
+<div class="card shadow-sm border-0 mt-4"><div class="card-body">
+  <h5>Process Flow</h5>
+  <ol class="mb-0">
+    <li>Search or select a registered donor.</li>
+    <li>View previous health and donation records.</li>
+    <li>Update health screening result.</li>
+    <li>Update donation status.</li>
+    <li>Register blood record into blood bank queue.</li>
+  </ol>
+</div></div>
+{% endblock %}

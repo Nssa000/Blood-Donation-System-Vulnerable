@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger"><h4>Application Error</h4><p>{{ error }}</p></div>
+{% if query %}<div class="card"><div class="card-body"><h6>Debug Query</h6><pre>{{ query }}</pre></div></div>{% endif %}
+{% endblock %}

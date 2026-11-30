@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Registered Donors</h2>
+  <a class="btn btn-outline-danger" href="{{ url_for('donor_register') }}">New Donor</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-10"><input name="q" value="{{ keyword }}" class="form-control" placeholder="Search by name or IC number"></div>
+  <div class="col-md-2"><button class="btn btn-danger w-100">Search</button></div>
+</form>
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>ID</th><th>Name</th><th>IC / Passport</th><th>Email</th><th>Phone</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for donor in donors %}
+        <tr>
+          <td>{{ donor.id }}</td><td>{{ donor.full_name }}</td><td>{{ donor.ic_number }}</td><td>{{ donor.email }}</td><td>{{ donor.phone }}</td>
+          <td><a class="btn btn-sm btn-outline-danger" href="{{ url_for('donor_detail', donor_id=donor.id) }}">View</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center py-4">No donor found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
