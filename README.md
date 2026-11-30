@@ -111,43 +111,5 @@ python -m pip list --outdated
 
 This allows students to observe dependency maintenance as part of secure software development.
 
-## Intended Vulnerability Mapping
 
-| Severity | Vulnerability | Location | Learning Focus |
-|---|---|---|---|
-| Critical | SQL Injection in staff login | `/staff/login` in `app.py` | Authentication bypass and database exposure risk |
-| High | SQL Injection in donor search | `/staff/donors?q=` in `app.py` | Unsafe dynamic SQL in search functions |
-| High | Plaintext staff passwords | `medical_staff.password`, `schema.sql` | Weak credential storage |
-| Medium | Broken access control / direct donor record access | `/staff/donor/<donor_id>` | Missing role/ownership controls |
-| Medium | Stored XSS | Health screening `disease` and `remarks` fields | Unsafe output rendering |
-| Medium | Missing CSRF protection | POST forms for screening, donation, blood record | Unauthorized state-changing requests |
-| Medium | Debug mode enabled | `app.run(debug=True)` | Sensitive debugging exposure |
-| Medium | Weak session cookie/security configuration | `SESSION_COOKIE_HTTPONLY=False`, `SESSION_COOKIE_SECURE=False` | Session protection weakness |
-| Low | Verbose error messages and SQL query leakage | `error.html` | Information disclosure |
-
-## Suggested Student Tasks
-
-1. Register a new donor.
-2. Login as medical staff.
-3. View donor health and donation records.
-4. Update screening results.
-5. Update donation status.
-6. Add a blood record into the blood bank queue.
-7. Identify and document the intended vulnerabilities.
-8. Propose secure coding fixes using OWASP ASVS or OWASP Top 10 references.
-9. Run SAST using Semgrep.
-10. Check outdated libraries using the Library Updates page.
-
-## Suggested Secure Fixes
-
-| Issue | Secure Fix |
-|---|---|
-| SQL Injection | Use parameterized queries for all database operations |
-| Plaintext passwords | Use Argon2, bcrypt, or Werkzeug password hashing |
-| Broken access control | Enforce role-based authorization on every sensitive route |
-| Stored XSS | Remove unsafe rendering and rely on output encoding |
-| Missing CSRF | Use Flask-WTF CSRF protection |
-| Debug mode | Disable debug mode outside development |
-| Weak session settings | Enable HttpOnly, Secure, and SameSite cookie protection |
-| Verbose errors | Log detailed errors server-side only and show generic messages |
 
